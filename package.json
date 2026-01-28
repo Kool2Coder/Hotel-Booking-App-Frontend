@@ -10,6 +10,8 @@
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.8.4",
     "bootstrap": "^5.3.3",
+    "date-fns": "^4.1.0",
+    "firebase": "^11.8.1",
     "gh-pages": "^6.3.0",
     "react": "^19.0.0",
     "react-bootstrap": "^2.10.9",
@@ -21,7 +23,6 @@
     "react-window": "^1.8.11",
     "web-vitals": "^2.1.4"
   },
-  "homepage": "https://Kool2Coder.github.io/Hotel_Booking_System",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",

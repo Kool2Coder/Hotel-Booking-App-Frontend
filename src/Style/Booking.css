@@ -1,0 +1,181 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6fa;
+}
+
+.booking-page {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+  margin-top: 20px;
+}
+
+.user-details{
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.booking-summary {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.full-name-and-email{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.user-details h2 {
+  background: #f0f4ff; /* soft light blue background */
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  margin: 0; /* remove default top/bottom margin */
+  width: 100%;
+}
+
+.user-details p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-left: 0.5rem; /* optional: align nicely under h2 text */
+}
+
+
+.user-details label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.3rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.user-details input,
+.user-details select {
+  width: 100%;
+  padding: 0.9rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.user-details input:focus,
+.user-details select:focus {
+  border-color: #575799;
+  outline: none;
+}
+
+.mobile-input {
+  display: grid;
+  width: 60%;
+  grid-template-columns: 0.8fr 2.5fr auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.verified {
+  color: #28a745;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.continue-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 1rem;
+  width: 50%;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s;
+}
+
+.continue-btn:hover {
+  background: #218838;
+}
+
+.booking-summary h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.booking-summary p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0.2rem 0;
+}
+
+.booking-summary strong {
+  color: #333;
+}
+
+.price-breakdown {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.price-breakdown div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 1.2rem 0;
+}
+
+.payable {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #000;
+  align-items: center;
+}
+
+.alert {
+  background: #fff1f1;
+  color: #c00;
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .booking-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .user-details,
+  .booking-summary {
+    padding: 1.5rem;
+  }
+
+  .continue-btn {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+
+  .payable {
+    font-size: 1rem;
+  }
+}

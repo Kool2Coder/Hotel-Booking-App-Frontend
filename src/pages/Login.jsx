@@ -1,39 +1,61 @@
-import React from "react";
-import "../Style/Login.css"; // Import the CSS file
+// src/pages/Login.jsx
+import { useState } from "react";
+import { auth, googleProvider } from "../components/firebase";
+import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
+import "../Style/Login.css"; // import the CSS
 
-const Login = () => {
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const handleLogin = async () => {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/dashboard");
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      await signInWithPopup(auth, googleProvider);
+      navigate("/dashboard");
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
   return (
     <div className="login-container">
       <div className="login-box">
-        <h2>Welcome Back!</h2>
-        <p>Sign in to continue</p>
+        <h2>Login to Your Account</h2>
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-        {/* Login Form */}
-        <form className="login-form">
-          <input type="email" placeholder="Email" required />
-          <input type="password" placeholder="Password" required />
-          <button type="submit" className="login-btn">Login</button>
-        </form>
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-        {/* Divider */}
-        <div className="divider">
-          <span>OR</span>
-        </div>
+        <button onClick={handleLogin}>Login</button>
 
-        {/* Social Login Buttons */}
-        <div className="social-login">
-          <button className="google-btn">Sign in with Google</button>
-          <button className="facebook-btn">Sign in with Facebook</button>
-          <button className="github-btn">Sign in with GitHub</button>
-        </div>
+        <div className="divider">or</div>
 
-        {/* Signup Link */}
-        <p className="signup-link">
-          Don't have an account? <a href="/register">Sign up</a>
-        </p>
+        <button className="google-btn" onClick={handleGoogleLogin}>
+          <i className="fab fa-google"></i>Login with Google
+        </button>
       </div>
     </div>
   );
-};
+}
 
 export default Login;

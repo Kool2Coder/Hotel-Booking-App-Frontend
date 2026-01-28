@@ -36,14 +36,14 @@ const HotelList = () => {
   }
  const handleViewDetailsClick = (e,id) => {
     e.stopPropagation(); 
-    navigate('/hotel/${id)}');
+    navigate(`/hotel/${id}/`);
  }
  const handleBookNowClick = (e, id) => {
     e.stopPropagation(); 
-    navigate(`/hotel/${id}/booking`);
+    navigate(`/booking/${id}/`);
   };
   const handleCardClick=(id)=>{
-    navigate('/hotel/${id)}');
+    navigate(`/hotel/${id}/`);
   }
   return (
 
@@ -72,7 +72,7 @@ const HotelList = () => {
               <div className='rating-and-facility'> 
                 <div className='rating-tag'>
               {1 && (
-        <p className="hotel-rating">⭐ 3 / 5</p>
+        <p className="hotel-rating">⭐ {hotel.rating} / 5</p>
       )} 
         <p className="customer-rating-count">(69 Ratings)</p>
         <p className="rating-label">Excellent</p>
